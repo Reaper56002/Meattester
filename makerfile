@@ -1,0 +1,32 @@
+# Compiler and flags
+CXX = g++
+CXXFLAGS = -g -Wall -pthread -std=c++11
+
+# Object files
+OBJS = main.o monitor_producer.o consumer.o log.o
+
+# Default target
+all: dineseating
+
+# Link the executable
+dineseating: $(OBJS)
+	$(CXX) $(CXXFLAGS) -o dineseating $(OBJS)
+
+# Compile each component
+main.o: main.cpp dineseating.h log.h seating.h
+	$(CXX) $(CXXFLAGS) -c main.cpp
+
+monitor_producer.o: monitor_producer.cpp dineseating.h log.h seating.h
+	$(CXX) $(CXXFLAGS) -c monitor_producer.cpp
+
+consumer.o: consumer.cpp dineseating.h log.h seating.h
+	$(CXX) $(CXXFLAGS) -c consumer.cpp
+
+log.o: log.c log.h seating.h
+	$(CXX) $(CXXFLAGS) -c log.c
+
+# Clean everything
+clean:
+	rm -f *.o dineseating
+
+.PHONY: all clean
